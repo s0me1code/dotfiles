@@ -73,3 +73,25 @@ The prefix key is `Ctrl-A`.
 | `Alt` + `←/→/↑/↓` | Navigate panes |
 | `Alt` + `Space` | Next window |
 | `Alt` + `0-9` | Switch to window N |
+
+## System packages
+
+Install fzf before using tmux-fzf or sessionx:
+
+```bash
+sudo pacman -S fzf
+```
+
+## Plugin key bindings
+
+| Binding | Action |
+|---------|--------|
+| `prefix` + `F` | tmux-fzf (sessions, windows, panes, commands) |
+| `prefix` + `o` | tmux-sessionx (session switcher) |
+| `prefix` + `u` | tmux-fzf-url (open URLs) |
+| `prefix` + `p` | tmux-floax (floating pane) |
+
+## Notes
+
+- Matugen theme preserves continuum autosave via `status-right` hook in the template.
+- In tmux-fzf, prefix a query with `'` for literal search if fzf syntax (`^`, `!`, `|`) behaves unexpectedly.

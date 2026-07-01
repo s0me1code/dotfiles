@@ -16,3 +16,17 @@ about though i would just suggest `git log -S`).
 * [a3bad06a](https://github.com/ThePrimeagen/init.lua/commit/a3bad06a4681c322538d609aa1c0bd18880f77c6) disabled eslint.  driving me crazy
 
 
+
+## Search keymaps (Telescope)
+
+| Key | Action |
+|-----|--------|
+| `<leader>sg` | Global project grep (`live_grep`) |
+| `<leader>sf` | Find files |
+| `<leader>sw` | Grep word under cursor |
+| `<leader>/` | Fuzzy search in current buffer |
+| `<leader>sh` | Help tags |
+
+Prerequisite: [ripgrep](https://github.com/BurntSushi/ripgrep) (`pacman -S ripgrep`).
+
+Global grep uses `vimgrep_arguments` with a `--` separator so patterns starting with `-` are searched literally, not passed to ripgrep as flags.
