@@ -7,7 +7,6 @@ require('omerxx.lazy.options')
 require('omerxx.lazy.plugins.dap')
 require('omerxx.lazy.plugins.gitsigns')
 require('omerxx.lazy.plugins.tele')
-require('omerxx.lazy.plugins.treesitter')
 require('omerxx.lazy.plugins.lsp')
 -- Note: cmp.lua is handled by theprimeagen.lazy.lsp instead
 require('omerxx.lazy.plugins.trouble')

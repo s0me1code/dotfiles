@@ -48,6 +48,8 @@ Tips:
   - Used in Neovim Telescope live_grep.
 - `fzf`
   - Required by tmux-fzf, tmux-fzf-url, and tmux-sessionx.
+- `tree-sitter-cli`
+  - Required by nvim-treesitter `main` on Neovim 0.12+.
 - `jq`
   - Widely used.
 - `xdg-user-dirs`

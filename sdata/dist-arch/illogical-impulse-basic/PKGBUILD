@@ -14,6 +14,7 @@ depends=(
   wget
   ripgrep
   fzf
+  tree-sitter-cli
   jq
   xdg-user-dirs
   # Used in install script

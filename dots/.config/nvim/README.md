@@ -30,3 +30,15 @@ about though i would just suggest `git log -S`).
 Prerequisite: [ripgrep](https://github.com/BurntSushi/ripgrep) (`pacman -S ripgrep`).
 
 Global grep uses `vimgrep_arguments` with a `--` separator so patterns starting with `-` are searched literally, not passed to ripgrep as flags.
+
+## Treesitter (Neovim 0.12+)
+
+Requires `nvim-treesitter` on the `main` branch and `tree-sitter-cli` (`pacman -S tree-sitter-cli`).
+
+After updating plugins, run inside Neovim:
+
+```
+:Lazy sync
+:TSUpdate
+:checkhealth nvim-treesitter
+```

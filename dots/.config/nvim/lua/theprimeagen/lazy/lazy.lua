@@ -170,14 +170,20 @@ return {
   --   end
   -- },
 
-  { -- Highlight, edit, and navigate code
+  { -- Neovim 0.12+ requires nvim-treesitter `main` (full rewrite)
     'nvim-treesitter/nvim-treesitter',
-    build = function()
-      pcall(require('nvim-treesitter.install').update { with_sync = true })
-    end,
+    branch = 'main',
+    lazy = false,
+    build = ':TSUpdate',
     dependencies = {
-      'nvim-treesitter/nvim-treesitter-textobjects',
-    }
+      {
+        'nvim-treesitter/nvim-treesitter-textobjects',
+        branch = 'main',
+      },
+    },
+    config = function()
+      require('omerxx.lazy.plugins.treesitter')
+    end,
   },
 
   -- DAP
