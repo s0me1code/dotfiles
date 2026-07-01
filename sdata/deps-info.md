@@ -45,7 +45,9 @@ Tips:
 - `wget`
   - Used in Quickshell config.
 - `ripgrep`
-  - Not sure where been used.
+  - Used in Neovim Telescope live_grep.
+- `fzf`
+  - Required by tmux-fzf, tmux-fzf-url, and tmux-sessionx.
 - `jq`
   - Widely used.
 - `xdg-user-dirs`

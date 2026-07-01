@@ -13,6 +13,7 @@ depends=(
   curl
   wget
   ripgrep
+  fzf
   jq
   xdg-user-dirs
   # Used in install script
