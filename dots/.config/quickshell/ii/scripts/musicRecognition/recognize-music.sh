@@ -19,7 +19,11 @@ if ! command -v songrec >/dev/null 2>&1; then
 fi
 
 if [ "$SOURCE_TYPE" = "monitor" ]; then
-    AUDIO_DEVICE=$(pactl get-default-sink).monitor
+    if pactl list short sources 2>/dev/null | grep -qF 'easyeffects_sink.monitor'; then
+        AUDIO_DEVICE="easyeffects_sink.monitor"
+    else
+        AUDIO_DEVICE="$(pactl get-default-sink).monitor"
+    fi
 elif [ "$SOURCE_TYPE" = "input" ]; then
     AUDIO_DEVICE=$(pactl info | grep "Default Source:" | awk '{print $3}' || true)
 else
@@ -27,7 +31,7 @@ else
     exit 1
 fi
 
-if [ -z "$AUDIO_DEVICE" ] || ! pactl list short sources | grep -q "$AUDIO_DEVICE"; then
+if [ -z "$AUDIO_DEVICE" ] || ! pactl list short sources 2>/dev/null | grep -qF "$AUDIO_DEVICE"; then
     exit 1
 fi
 
@@ -40,13 +44,14 @@ cleanup() {
 }
 trap cleanup EXIT
 
-songrec listen --audio-device "$AUDIO_DEVICE" --request-interval "$INTERVAL" --json --disable-mpris > "$FIFO" &
+songrec listen --audio-device "$AUDIO_DEVICE" --request-interval "$INTERVAL" --json --disable-mpris > "$FIFO" 2>/dev/null &
 SONGREC_PID=$!
 
 ( sleep "$TOTAL_DURATION" && kill "$SONGREC_PID" 2>/dev/null ) &
 
 while IFS= read -r line; do
-    if echo "$line" | grep -q '"matches": \['; then
+    # songrec prints compact JSON: "matches":[{...}] (no space before '[')
+    if echo "$line" | grep -qE '"matches"[[:space:]]*:\[[[:space:]]*\{'; then
         echo "$line"
         exit 0
     fi

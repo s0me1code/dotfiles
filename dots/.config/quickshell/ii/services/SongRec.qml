@@ -68,6 +68,10 @@ Singleton {
                     root.manuallyStopped = false
                     return
                 }
+                if (!this.text || !this.text.trim()) {
+                    Quickshell.execDetached(["notify-send", Translation.tr("Couldn't recognize music"), Translation.tr("Perhaps what you're listening to is too niche"), "-a", "Shell"])
+                    return
+                }
                 handleRecognition(this.text)
             }
         }

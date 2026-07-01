@@ -17,7 +17,11 @@ getdate() {
     date '+%Y-%m-%d_%H.%M.%S'
 }
 getaudiooutput() {
-    pactl list sources | grep 'Name' | grep 'monitor' | cut -d ' ' -f2
+    if pactl list short sources 2>/dev/null | grep -qF 'easyeffects_sink.monitor'; then
+        echo "easyeffects_sink.monitor"
+    else
+        echo "$(pactl get-default-sink).monitor"
+    fi
 }
 getactivemonitor() {
     hyprctl monitors -j | jq -r '.[] | select(.focused == true) | .name'
