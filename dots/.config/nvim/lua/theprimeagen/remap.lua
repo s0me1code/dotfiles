@@ -20,12 +20,21 @@ vim.keymap.set("n", "<leader>Y", [["+Y]])
 
 vim.keymap.set({"n", "v"}, "<leader>d", [["_d]])
 
+-- treesitter incremental selection (nvim 0.12 built-in an/in); <C-@> is how some terminals send <C-Space>
+for _, key in ipairs({ "<C-Space>", "<C-@>" }) do
+    vim.keymap.set("n", key, "van", { remap = true, desc = "Start node selection" })
+    vim.keymap.set("x", key, "an", { remap = true, desc = "Grow selection" })
+end
+vim.keymap.set("x", "<BS>", "in", { remap = true, desc = "Shrink selection" })
+
 -- This is going to get me cancelled
 vim.keymap.set("i", "jj", "<Esc>")
 
 vim.keymap.set("n", "Q", "<nop>")
 -- vim.keymap.set("n", "<C-f>", "<cmd>silent !tmux neww tmux-sessionizer<CR>")
-vim.keymap.set("n", "<leader>f", vim.lsp.buf.format)
+vim.keymap.set({ "n", "v" }, "<leader>f", function()
+    require("conform").format({ async = true, lsp_format = "never", timeout_ms = 2000 })
+end, { desc = "Format buffer (prettier via conform)" })
 
 -- vim.keymap.set("n", "<C-k>", "<cmd>cnext<CR>zz")
 -- vim.keymap.set("n", "<C-j>", "<cmd>cprev<CR>zz")
