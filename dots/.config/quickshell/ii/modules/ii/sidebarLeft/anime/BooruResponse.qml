@@ -24,6 +24,7 @@ Rectangle {
     property real rowTooShortThreshold: 190
     property real imageSpacing: 5
     property real responsePadding: 5
+    signal imagePreviewRequested(var imageData)
 
     anchors.left: parent?.left
     anchors.right: parent?.right
@@ -234,6 +235,9 @@ Rectangle {
                         previewDownloadPath: root.previewDownloadPath
                         downloadPath: root.downloadPath
                         nsfwPath: root.nsfwPath
+                        onPreviewRequested: {
+                            root.imagePreviewRequested(modelData)
+                        }
                     }
                 }
             }

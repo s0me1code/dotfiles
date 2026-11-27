@@ -26,6 +26,13 @@ Button {
     property real imageRadius: Appearance.rounding.small
 
     property bool showActions: false
+    signal previewRequested()
+
+    onClicked: {
+        root.showActions = false
+        root.previewRequested()
+    }
+
     ImageDownloaderProcess {
         id: imageDownloader
         running: root.manualDownload

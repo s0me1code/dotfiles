@@ -28,6 +28,15 @@ Item {
     property bool pullLoading: false
     property int pullLoadingGap: 80
     property real normalizedPullDistance: Math.max(0, (1 - Math.exp(-booruResponseListView.verticalOvershoot / 50)) * booruResponseListView.dragging)
+    property var previewImageData: null
+
+    onPreviewImageDataChanged: {
+        GlobalStates.booruLightboxOpen = root.previewImageData !== null
+    }
+
+    Component.onDestruction: {
+        GlobalStates.booruLightboxOpen = false
+    }
 
     Connections {
         target: Booru
@@ -141,6 +150,13 @@ Item {
     }
 
 
+    BooruLightbox {
+        imageData: root.previewImageData
+        onRequestClose: {
+            root.previewImageData = null
+        }
+    }
+
     ColumnLayout {
         id: columnLayout
         anchors {
@@ -198,6 +214,9 @@ Item {
                     previewDownloadPath: root.previewDownloadPath
                     downloadPath: root.downloadPath
                     nsfwPath: root.nsfwPath
+                    onImagePreviewRequested: (imageData) => {
+                        root.previewImageData = imageData
+                    }
                 }
 
                 onDragEnded: { // Pull to load more

@@ -1,3 +1,4 @@
+import qs
 import qs.services
 import qs.modules.common
 import qs.modules.common.widgets
@@ -73,6 +74,7 @@ Item {
                 anchors.fill: parent
                 spacing: 10
                 currentIndex: tabBar.currentIndex
+                interactive: !GlobalStates.booruLightboxOpen
 
                 clip: true
                 layer.enabled: true
