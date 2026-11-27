@@ -45,13 +45,13 @@ Tips:
 - `wget`
   - Used in Quickshell config.
 - `ripgrep`
-  - Used in Neovim Telescope live_grep.
+  - Not sure where been used.
 - `fzf`
-  - Required by tmux-fzf, tmux-fzf-url, and tmux-sessionx.
-- `tree-sitter-cli`
-  - Required by nvim-treesitter `main` on Neovim 0.12+.
+  - tmux-fzf (`prefix+F`), sessionx, fzf-url.
 - `jq`
   - Widely used.
+- `muslimtify`
+  - Prayer time notification daemon; see https://github.com/muslimtify-org/muslimtify
 - `xdg-user-dirs`
   - Used in Hyprland and Quickshell config.
 - `rsync`

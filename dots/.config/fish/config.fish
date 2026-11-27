@@ -11,12 +11,11 @@ if status is-interactive
         starship init fish | source
         enable_transience
     end
-    
+
     # Colors
-    starship init fish | source
     if test -f ~/.config/fish/generated-matugen-colors.fish
         source ~/.config/fish/generated-matugen-colors.fish
-    endnd
+    end
 
     # Aliases
     # kitty doesn't clear properly so we need to do this weird printing

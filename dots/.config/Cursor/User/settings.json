@@ -249,7 +249,10 @@
   "workbench.editor.editorActionsLocation": "hidden",
   "cSpell.userWords": ["iban", "packground", "sonner"],
   "[javascript]": {
-    "editor.defaultFormatter": "vscode.typescript-language-features",
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+  },
+  "[javascriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
   },
   "[css]": {
     "editor.defaultFormatter": "vscode.css-language-features",
@@ -269,9 +272,10 @@
   "terminal.integrated.defaultProfile.linux": "fish",
   "terminal.integrated.defaultProfile.osx": "fish",
   "editor.codeActionsOnSave": {
-    "source.organizeImports": "explicit",
+    "source.fixAll.eslint": "explicit",
   },
   "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
   "workbench.colorCustomizations": {},
   "material-code.primaryColor": "#2A5973",
   "workbench.sideBar.location": "right",

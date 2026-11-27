@@ -14,9 +14,9 @@ depends=(
   wget
   ripgrep
   fzf
-  tree-sitter-cli
   jq
   xdg-user-dirs
+  muslimtify
   # Used in install script
   rsync
   go-yq # https://github.com/mikefarah/yq
